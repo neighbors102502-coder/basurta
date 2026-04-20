@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace bisnar_joel_josep_arnel
+{
+    public partial class studReg : Form
+    {
+        public studReg()
+        {
+            InitializeComponent();
+        }
+
+        private void linkLabel1_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            string username = txtuser.Text.Trim();
+            string password = passwordbox.Text.Trim();
+            string cpass = textBox1.Text.Trim();
+
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Please fill all fields.");
+                return;
+            }
+            if (password != cpass)
+            {
+                MessageBox.Show("Password mismatch!");
+                return;
+            }
+
+
+            DBConnect db = new DBConnect();
+            try
+            {
+                db.Open();
+                string query = "INSERT INTO clients (user_name, password) VALUES (@user_name, @password)";
+                MySql.Data.MySqlClient.MySqlCommand cmd =
+                new MySql.Data.MySqlClient.MySqlCommand(query,
+                db.Connection);
+                cmd.Parameters.AddWithValue("@user_name", username);
+                cmd.Parameters.AddWithValue("@password", password);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Student added successfully!");
+
+                txtuser.Clear();
+                passwordbox.Clear();
+                textBox1.Clear();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            string username = txtuser.Text.Trim();
+            string password = passwordbox.Text.Trim();
+            string cpass = txtcpass.Text.Trim();
+
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                MessageBox.Show("Please fill all fields.");
+                return;
+            }
+            if (password != cpass)
+            {
+                MessageBox.Show("Password mismatch!");
+                return;
+            }
+
+
+            DBConnect db = new DBConnect();
+            try
+            {
+                db.Open();
+                string query = "INSERT INTO clients (user_name, password) VALUES (@user_name, @password)";
+                MySql.Data.MySqlClient.MySqlCommand cmd =
+                new MySql.Data.MySqlClient.MySqlCommand(query,
+                db.Connection);
+                cmd.Parameters.AddWithValue("@user_name", username);
+                cmd.Parameters.AddWithValue("@password", password);
+
+                cmd.ExecuteNonQuery();
+
+                MessageBox.Show("Student added successfully!");
+
+                txtuser.Clear();
+                passwordbox.Clear();
+                textBox1.Clear();
+
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error: " + ex.Message);
+            }
+            finally
+            {
+                db.Close();
+            }
+        }
+
+        private void password_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void linkLabel2_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
+        {
+            form1 form = new form1();
+            form.Show();
+            this.Hide();
+        }
+    }
+}
